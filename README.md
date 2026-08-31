@@ -1,23 +1,11 @@
-# GLM-5.3-Flash vLLM-native quantization benchmarking — 4x CMP 170HX
+# GLM-5.3-Flash vLLM-native quantization on CMP 170HX — redirect only
 
-Scope: benchmark vLLM-native quantized checkpoints of GLM-5.3-Flash on a 4x NVIDIA CMP 170HX (SM80) topology, and publish reproducible results with sanitized evidence.
+**Status: SUPERSEDED SHELL.** This repository is retained only so links do not break. It holds no plan, no candidate matrix, and no benchmark evidence, and it will not receive any.
 
-This repository holds the working plan and agent policies only. It contains no model weights, no benchmark code, and no measured results yet.
+Per the canonical publication topology, PixelML/GLM-5.3-Flash-CMP-170HX is the single home for every GLM-5.3-Flash attempt on CMP 170HX, including vLLM-native quantization candidates, successes, and failures. That repository''s AGENTS.md (scope) forbids runtime-specific CMP repositories.
 
-## Related repositories
+- Candidate matrix and vLLM W4A16 lane plan: [PixelML/GLM-5.3-Flash-CMP-170HX docs/vllm-w4a16-plan.md](https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX/blob/main/docs/vllm-w4a16-plan.md)
+- Canonical evidence repository: [PixelML/GLM-5.3-Flash-CMP-170HX](https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX)
+- Hardware club: [PixelML/club-170hx](https://github.com/PixelML/club-170hx)
 
-- [PixelML/GLM-5.3-Flash-CMP-170HX](https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX) — detailed evidence repository (measurements, receipts, per-step logs).
-- [PixelML/club-170hx](https://github.com/PixelML/club-170hx) — hardware club repository (4x CMP 170HX node details and access constraints).
-- [seanphan/pixelml#66](https://github.com/seanphan/pixelml/issues/66) — tracking issue for this effort.
-
-## Status
-
-- No candidate has been downloaded or run.
-- All candidate checkpoints and runtime pins are UNTESTED; see [docs/PLAN.md](docs/PLAN.md).
-- GPU work is hard-gated: see the gate conditions in [docs/PLAN.md](docs/PLAN.md#gpu-work-gate).
-
-## Operating constraints (summary)
-
-- Weights and large caches live only under `/library/models` (canonical shared storage). See [AGENTS.md](AGENTS.md) for the storage gate.
-- Published evidence must be sanitized: no private IPs, no hostnames, no PIDs.
-- Conventional commits; no AI attribution in commits, PRs, files, or comments.
+Operating constraints that still bind any work in this namespace: model weights and large caches only under the canonical shared model storage, never in the repository; published evidence sanitized (no private addresses, hostnames, or process IDs); conventional commits with no AI attribution.

@@ -2,14 +2,14 @@
 
 Status of this document: planning only. **Nothing has been downloaded and nothing has been run.** Every number below is labeled `inferred` or `externally reported`; there are no `measured-on-CMP` results. All candidates are **UNTESTED**.
 
-Source origin: https://github.com/PixelML/GLM-5.3-Flash-vLLM-CMP-170HX (this repo). Evidence repo: https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX. Tracking issue: https://github.com/seanphan/pixelml/issues/66.
+Source origin: https://github.com/PixelML/GLM-5.3-Flash-vLLM-CMP-170HX (this repo). Evidence repo: https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX.
 
 ## GPU work gate
 
 GPU work is hard-gated until **both** hold:
 
 1. PixelML/GLM-5.3-Flash-CMP-170HX **PR 7** merges.
-2. The four-card lease is explicitly released on https://github.com/seanphan/pixelml/issues/64.
+2. The four-card lease is explicitly released in the private control plane.
 
 Until then: no downloads, no loads, no node access.
 
@@ -42,7 +42,6 @@ Until then: no downloads, no loads, no node access.
 - Format: compressed-tensors W4A16 symmetric INT4, group size 128; routed experts quantized; attention, shared experts, vision, and MTP tensors at higher precision.
 - Size (externally reported): 190.81 GB / 177.71 GiB total; ~44.43 GiB weights/card ideal TP4 (inferred).
 - Planned runtime: `wtdcode/vllm-backport` v0.11.0, commit `6048dbd07209a8fa8b24aeb761652af7143e31d8` (SM80 images; publisher reports GLM testing on 8xA6000 TP8 — externally reported). Our 4x CMP SM80 topology: UNTESTED.
-- Source ticket receipt: https://github.com/seanphan/pixelml/issues/47#issuecomment-5473024876
 
 ### Candidate 2 — cyankiwi/GLM-5.3-Flash-AWQ-INT4 — UNTESTED
 
@@ -50,7 +49,6 @@ Until then: no downloads, no loads, no node access.
 - URL: https://huggingface.co/cyankiwi/GLM-5.3-Flash-AWQ-INT4/tree/3999f9bf2c3e3064790af5a2d12d19090fc97f4d
 - Size (externally reported): 212,721,952,636 bytes = 198.11 GiB; ~49.53 GiB/card ideal TP4 (inferred).
 - Scope: labeled **fit candidate only**; serving not yet proven on CMP.
-- Source ticket receipt: https://github.com/seanphan/pixelml/issues/47#issuecomment-5472937387
 
 ### Candidate 3 — PixelML mixed W4A16-expert / W8A16-dense — UNTESTED, NOT public, NOT built
 
