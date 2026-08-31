@@ -7,6 +7,5 @@ Per the canonical publication topology, PixelML/GLM-5.3-Flash-CMP-170HX is the s
 - Candidate matrix and vLLM W4A16 lane plan: [PixelML/GLM-5.3-Flash-CMP-170HX docs/vllm-w4a16-plan.md](https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX/blob/main/docs/vllm-w4a16-plan.md)
 - Canonical evidence repository: [PixelML/GLM-5.3-Flash-CMP-170HX](https://github.com/PixelML/GLM-5.3-Flash-CMP-170HX)
 - Hardware club: [PixelML/club-170hx](https://github.com/PixelML/club-170hx)
-- Tracking: [seanphan/pixelml#66](https://github.com/seanphan/pixelml/issues/66)
 
 Operating constraints that still bind any work in this namespace: model weights and large caches only under the canonical shared model storage, never in the repository; published evidence sanitized (no private addresses, hostnames, or process IDs); conventional commits with no AI attribution.
